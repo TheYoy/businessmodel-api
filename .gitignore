@@ -1,0 +1,16 @@
+# Go build
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go mod
+vendor/
+
+# VS Code
+.vscode/
+
+# Swagger docs
+docs/swagger.json

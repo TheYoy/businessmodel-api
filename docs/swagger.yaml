@@ -1,0 +1,109 @@
+definitions:
+  models.Company:
+    properties:
+      address:
+        description: sAddress
+        type: string
+      companyID:
+        type: integer
+      districtDescription:
+        description: sDistrictDescription
+        type: string
+      districtID:
+        description: nDistrictID
+        type: integer
+      nameCompany:
+        description: sNameCompany
+        type: string
+      phone:
+        description: sPhone
+        type: string
+      provinceID:
+        description: nProvinceID
+        type: integer
+      rovinceDescription:
+        description: sProvinceDescription
+        type: string
+      subDistrictDescription:
+        description: sSubDistrictDescription
+        type: string
+      subDistrictID:
+        description: nSubDistrictID
+        type: integer
+      taxID:
+        description: sTaxID
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /company:
+    get:
+      consumes:
+      - application/json
+      description: Get a company record in the database
+      parameters:
+      - description: Company Data
+        in: body
+        name: company
+        required: true
+        schema:
+          $ref: '#/definitions/models.Company'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get a new company
+      tags:
+      - Company
+    post:
+      consumes:
+      - application/json
+      description: Create a new company record in the database
+      parameters:
+      - description: Company Data
+        in: body
+        name: company
+        required: true
+        schema:
+          $ref: '#/definitions/models.Company'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new company
+      tags:
+      - Company
+swagger: "2.0"
